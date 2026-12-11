@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+# Blocks a commit when a check fails.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+fail() { echo "COMMIT BLOCKED: $1"; exit 1; }
+
+bad=$(git diff --cached --name-only --diff-filter=ACMR |
+  grep -E '(^|/)(\.venv|node_modules)/|(^|/)\.env($|\.)' | grep -vE '\.env\.example$' || true)
+[ -z "$bad" ] || fail "environment, dependency or secret files are staged:
+$(echo "$bad" | head -5)"
+
+python3 scripts/gate.py || fail "quality gate"
+
+for dir in . frontend backend; do
+  [ -f "$dir/package.json" ] || continue
+  for task in lint build test; do
+    (cd "$dir" && CI=true npm run --if-present "$task") || fail "npm run $task in $dir"
+  done
+done
+
+tests=$(git ls-files 'test_*.py' '*/test_*.py' 'tests/*.py' '*/tests/*.py')
+if [ -n "$tests" ]; then
+  py=python3
+  [ -x .venv/bin/python ] && py=.venv/bin/python
+  "$py" -m pytest --version >/dev/null 2>&1 || fail "Python tests exist but pytest is not installed"
+  code=0; "$py" -m pytest -q || code=$?
+  [ "$code" -eq 0 ] || [ "$code" -eq 5 ] || fail "pytest"
+fi
+echo "Pre-commit checks passed."

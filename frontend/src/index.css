@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", "Avenir Next", Avenir, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --color-ink: #17262d;
+  --color-muted: #526168;
+  --color-paper: #fffefa;
+  --color-cream: #f9f4e9;
+  --color-cream-deep: #f4eddd;
+  --color-blue: #a9d8e8;
+  --color-blue-soft: #e4f2f5;
+  --color-blue-card: #d7edf3;
+  --color-blue-strong: #196880;
+  --color-pink: #f5d3dc;
+  --color-pink-soft: #f9e9ed;
+  --color-pink-card: #f8e2e8;
+  --color-pink-strong: #94445d;
+  --color-gold-soft: #f8f2df;
+  --color-gold-ink: #755e28;
+  --color-line: #e2e4df;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--color-blue-strong);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

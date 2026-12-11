@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+logs/
+*.log
+
+# Backups
+backups/
+
+# Workspace data
+workspace/
+
+# Local configuration
+.DS_Store
+.idea/
+.vscode/.venv/
+node_modules/
+__pycache__/
+dist/
+.env
+.env.*
+!.env.example
+.kit-backup/
